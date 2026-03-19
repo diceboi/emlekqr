@@ -31,7 +31,7 @@ export async function POST(request) {
     // Send admin email
     await resend.emails.send({
       from: 'info@emlek-qr.hu',
-      to: 'hello@emlek-qr.hu',
+      to: 'hello@emlek-qr.hu, szasz.szabolcs1995@gmail.com, gabibokros70@gmail.com',
       subject: `Új érme vásárlás`,
       react: VasarlasAdmin({
         nev: name,
