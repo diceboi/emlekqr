@@ -29,9 +29,9 @@ export async function POST(request) {
 
   try {
     // Send admin email
-    await resend.emails.send({
+    const { error: adminError } = await resend.emails.send({
       from: 'info@emlek-qr.hu',
-      to: 'hello@emlek-qr.hu, szasz.szabolcs1995@gmail.com, gabibokros70@gmail.com',
+      to: ['hello@emlek-qr.hu', 'szasz.szabolcs1995@gmail.com', 'gabibokros70@gmail.com'],
       subject: `Új érme vásárlás`,
       react: VasarlasAdmin({
         nev: name,
@@ -44,20 +44,28 @@ export async function POST(request) {
         partnerName: partnerName || null, // <<< partner neve
       }),
     });
-    adminEmailSent = true;
+    if (adminError) {
+      console.error('Failed to send admin email:', adminError);
+    } else {
+      adminEmailSent = true;
+    }
   } catch (error) {
     console.error('Failed to send admin email:', error);
   }
 
   try {
     // Send customer email
-    await resend.emails.send({
+    const { error: customerError } = await resend.emails.send({
       from: 'EmlékQR <hello@emlek-qr.hu>',
       to: email,
       subject: `Sikeres vásárlás`,
       react: VasarlasUgyfel({ nev: name, secret, payment, type }),
     });
-    ugyfelEmailSent = true;
+    if (customerError) {
+      console.error('Failed to send customer email:', customerError);
+    } else {
+      ugyfelEmailSent = true;
+    }
   } catch (error) {
     console.error('Failed to send customer email:', error);
   }
