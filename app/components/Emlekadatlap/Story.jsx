@@ -55,17 +55,7 @@ export default function Story({ data, free, peldaoldal }) {
         <>
           {free && storyBlocks?.length >= 1 ? (
             <div className="flex flex-col items-center justify-center gap-4 border border-dashed border-[--rose] text-[--rose] w-full h-48 rounded-2xl text-center p-4">
-              
               <Paragraph classname={"font-semibold text-[--rose]"}>Az ingyenes verzióban legfeljebb 1 történetet hozhatsz létre.</Paragraph>
-              <Label classname={"text-black"}>Vásárolj emlékérmét a korlátlan számú történet hozzáadásához.</Label>
-              <Link
-                href="/erme"
-                className="flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit self-center"
-              >
-                <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={15} height={15} />
-                <Label classname={"cursor-pointer"}>Érme rendelés</Label>
-              </Link>
-
             </div>
           ) : (
             <button

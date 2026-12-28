@@ -18,9 +18,9 @@ export async function GET(req) {
     return NextResponse.json({ data: { Emlekadatlap: emlekadatlapok } });
 }
 
-export async function POST(req) {
-    await connect();
-    const { updatedData } = await req.json();
-    const emlekadatlapok = await Emlekadatlap.create(updatedData);
-    return NextResponse.json(emlekadatlapok);
+export async function POST() {
+    return NextResponse.json(
+        { error: "Új emlékoldal létrehozása jelenleg szünetel." },
+        { status: 403 }
+    );
 }

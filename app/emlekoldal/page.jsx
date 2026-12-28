@@ -317,13 +317,6 @@ export default async function EmlekoldalAkcioPage() {
                   Új funkciók korlátozottan
                 </Label>
               </div>
-
-              <Link
-                href="/ingyenes-emlekoldal-keszites"
-                className="flex items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-6 mx-1 mt-4 rounded-full bg-white hover:bg-opacity-75 transition-all text-[--rose] font-semibold w-fit self-center"
-              >
-                Emlékoldal készítés
-              </Link>
             </div>
           </div>
 
@@ -403,23 +396,6 @@ export default async function EmlekoldalAkcioPage() {
                   <TbCheck className="w-6 h-6 text-[--success]" />
                   <Label classname={"text-white"}>Minden funkció</Label>
                 </div>
-
-                <Link
-                  href="#emlekerme"
-                  className="flex flex-nowrap items-center justify-center gap-4 py-1 px-4 lg:py-2 lg:px-4 mt-4 rounded-full bg-white hover:bg-opacity-75 font-semibold transition-all text-[--rose] h-fit self-center"
-                >
-                  <Image
-                    src="/emlekqr-plus-color.svg"
-                    alt="EmlékQR Plusz"
-                    title="Válts EmlékQR Plusz-ra"
-                    width={50}
-                    height={50}
-                    className="w-6 h-auto"
-                  />
-                  Érme rendelés
-                </Link>
-
-                
               </div>
           </div>
         </div>

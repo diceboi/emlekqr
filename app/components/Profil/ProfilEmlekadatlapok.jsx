@@ -33,7 +33,7 @@ export default function ProfilEmlekadatlapok({ currentdata }) {
                 <EmlekadatlapTile data={data} key={index}/>
             ))
             ) : (
-            <h4>Jelenleg még nincs emlékoldalad, készítsd el saját érmédet</h4>
+            <h4>Jelenleg még nincs emlékoldalad.</h4>
             )}
         </div>
         </div>

@@ -1,20 +1,24 @@
 import connect from "../../Utils/db";
 import Emlekadatlap from "../../(models)/Emlekadatlap";
+import User from "../../(models)/User";
 import { NextResponse } from "next/server";
 
 export async function POST(req) {
     await connect();
 
-    const { writtensecret, uri, email, subscriptionId, subscriptionItem } = await req.json();
+    const { writtensecret, uri, email, subscriptionId } = await req.json();
 
-    console.log('Secret received from frontend: ',writtensecret);
-    console.log('Uri received from frontend: ',uri);
-    console.log('Email received from frontend: ',email);
-    console.log('Subscription ID:', subscriptionId);
+    if (!writtensecret || !uri || !email) {
+        return NextResponse.json({ message: "Hiányzó adatok" }, { status: 400 });
+    }
 
     try {
+        const user = await User.findOne({ email });
+        if (!user || !user.secret || user.secret.toString().trim() !== writtensecret.toString().trim()) {
+            return NextResponse.json({ message: "Érvénytelen ellenőrző kód" }, { status: 403 });
+        }
+
         const emlekadatlap = await Emlekadatlap.create({ uri, secret: writtensecret, owner: email, subscription: subscriptionId, public: true });
-        console.log('Emlekadatlap created:', emlekadatlap);
         return NextResponse.json({ data: { Emlekadatlap: emlekadatlap } });
     } catch (error) {
         console.error('Error adding secret to Emlekadatlap:', error);

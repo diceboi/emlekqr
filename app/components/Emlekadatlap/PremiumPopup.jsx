@@ -42,16 +42,6 @@ export default function PremiumPopup({ hasReachedLimit, open, innertext, innerim
             {innertext && (
             <Label classname={'text-white opacity-75 text-center'}>{innertext}</Label>
             )}
-            <div className="relative flex flex-col gap-4">
-              <Link
-                href="/erme"
-                className="flex flex-nowrap items-center justify-center gap-4 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-white hover:bg-opacity-75 transition-all text-[--rose] h-fit self-center"
-              >
-                <Image src="/emlekqr-plus-color.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={50} height={50} className="w-6 h-auto" />
-                <Label classname={"cursor-pointer font-semibold"}>Érme rendelés</Label>
-              </Link>
-            </div>
-            
         </div>
     </Modal>
   );

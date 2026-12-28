@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image";
 import { useRef, useEffect, useContext, useState } from "react";
+import { useSession } from "next-auth/react";
 import { Context } from "./../../Context"
 
 import SeachBar from "./SearchBar"
@@ -26,6 +27,7 @@ import Modal from "./Modal";
 
 export default function MainNav() {
 
+  const { data: session } = useSession();
   const { isMobileMenuOpen, toggleMobileMenu, setMobileMenuOpen, setUserMenuOpen, setUserMenuClose, isUserMenuOpen, toggleUserMenu, openPopup, togglePopup } = useContext(Context);
 
   const handleOpenClose = () => {
@@ -71,19 +73,11 @@ export default function MainNav() {
                   <Link href={"/rolunk"} onClick={handleOpenClose}><li>Rólunk</li></Link>
                   <Link href={"/gyik"} onClick={handleOpenClose}><li>GYIK</li></Link>
                   <Link href={"/kapcsolat"} onClick={handleOpenClose}><li>Kapcsolat</li></Link>
-                  <Link 
-                      href="/ingyenes-emlekoldal-keszites" 
-                      className="sm:hidden flex flex-nowrap gap-2 items-center justify-center py-1 px-2 rounded-full text-[--rose] h-fit mr-2 bg-[--cream]">
-                          <TbBrowserPlus 
-                              className="w-6 h-6"
-                          />
-                          <p className="font-bold">Ingyenes emlékoldal</p>
-                  </Link>
-                  <Link 
-                      href="/erme" 
-                      className="sm:hidden flex flex-nowrap gap-2 items-center justify-center py-1 px-2 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] text-white h-fit">
-                          <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={15} height={15} />
-                          <p className="font-bold">EmlékQR+</p>
+                  <Link
+                      href={session ? "/profil" : "/bejelentkezes"}
+                      onClick={handleOpenClose}
+                      className="sm:hidden flex flex-nowrap gap-2 items-center justify-center py-2 px-4 rounded-full bg-[--blue] text-white h-fit">
+                          <p className="font-bold">{session ? "Profilom" : "Bejelentkezés"}</p>
                   </Link>
                 </ul>
             </div>
@@ -109,44 +103,15 @@ export default function MainNav() {
         <div className="xl:flex flex-col justify-center hidden w-full self-center">
           <SeachBar />
         </div>
-        <div id="cta-user" className="relative flex flex-row justify-end min-w-fit gap-0">
+        <div id="cta-user" className="relative flex flex-row justify-end items-center min-w-fit gap-2">
           <div className="flex flex-col">
             <UserMenu />
           </div>
-          <Link 
-              href="/ingyenes-emlekoldal-keszites" 
-              className="hidden sm:flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-4 rounded-2xl bg-[--cream] hover:border-[--blue] hover:bg-[--blue] transition-all text-[--rose] hover:text-white h-fit self-center mr-2">
-                  <TbBrowserPlus 
-                      className="w-8 h-8"
-                  />
-                  <label className='text-sm leading-4 cursor-pointer font-semibold'>
-                    Ingyenes<br></br>emlékoldal
-                  </label>
+          <Link
+              href={session ? "/profil" : "/bejelentkezes"}
+              className="flex flex-nowrap items-center justify-center gap-2 py-2 px-4 rounded-full bg-[--blue] hover:bg-[--blue-hover] transition-all text-white h-fit self-center text-sm font-semibold">
+                  {session ? "Profilom" : "Bejelentkezés"}
           </Link>
-          <Link 
-              href="/erme" 
-              className="hidden sm:flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-4 rounded-2xl bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit self-center">
-                  <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={30} height={30} />
-                  <label className='text-sm leading-4 cursor-pointer font-semibold'>
-                    EmlékQR+<br></br>emlékoldal
-                  </label>
-          </Link>
-          <div className="flex flex-row gap-0">
-            <Link 
-                href="/ingyenes-emlekoldal-keszites" 
-                className="sm:hidden flex flex-nowrap gap-2 items-center justify-center py-2 px-2 rounded-xl text-[--rose] h-fit self-center mr-2 bg-[--cream]">
-                    <TbBrowserPlus 
-                        className="w-4 h-4"
-                    />
-                    <p className="text-[10px] leading-3 font-bold">Próbáld ki</p>
-            </Link>
-            <Link 
-                href="/erme" 
-                className="sm:hidden flex flex-nowrap gap-2 items-center justify-center py-2 px-2 rounded-xl bg-gradient-to-br from-[--rose] to-[--blue] text-white h-fit self-center">
-                    <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={15} height={15} />
-                    <p className="text-[10px] leading-3 font-bold">EmlékQR+</p>
-            </Link>
-          </div>
         </div>
       </div>
       

@@ -47,10 +47,13 @@ const LoginForm = ({ from, bgcolor, shadow, email, productPriceId, type, mode, t
       if (res?.error) {
         toast.error('Az email cím, vagy jelszó érvénytelen.')
       } else {
-        togglePopup()
+        togglePopup(null)
         toast.success('Sikeres bejelentkezés.')
-        window.location.reload()
-        router.replace("#emlekerme");
+        if (openPopup) {
+          window.location.reload()
+        } else {
+          window.location.href = "/profil"
+        }
       }
     };
   
@@ -95,24 +98,6 @@ const LoginForm = ({ from, bgcolor, shadow, email, productPriceId, type, mode, t
           <div className="self-center">
             <Label>Elfelejtetted a jelszót? <Link href={"/elfelejtett-jelszo"} className="text-[--blue] underline">Kattints ide</Link></Label>
           </div>
-          <div className="text-center text-gray-500">vagy</div>
-
-          {openPopup ? (
-            <button
-              className="text-[--blue] text-center w-fit border border-[--blue] rounded-full py-1 px-4 lg:py-2 lg:px-6 hover:bg-[--blue] hover:text-white transition-all"
-              onClick={() => setForm('register')}
-            >
-              Regisztráció  
-            </button>
-          ):(
-            <Link
-              className="text-[--blue] text-center w-fit hover:underline transition-all"
-              href={"/regisztracio"}
-            >
-              Regisztráció  
-            </Link>
-          )}
-          
         </div>
     )
   );

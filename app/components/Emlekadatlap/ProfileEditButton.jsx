@@ -310,15 +310,6 @@ export default function ProfileEditButton({
             <Label>
               <b>3. lépés:</b> …
             </Label>
-            <div className="flex lg:flex-row flex-col gap-4 self-center">
-              <Link
-                href="/erme"
-                className="flex flex-nowrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white"
-              >
-                <TbQrcode className="w-6 h-6" />
-                <span>Érme rendelés</span>
-              </Link>
-            </div>
           </div>
         </div>
       </Modal>

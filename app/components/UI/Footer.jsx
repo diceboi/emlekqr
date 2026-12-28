@@ -30,7 +30,7 @@ export default function Footer() {
                         <li><Link href={"/hasznalata"}><Label classname={"hover:underline cursor-pointer"}>Használata</Label></Link></li>
                         <li><Link href={"/rolunk"}><Label classname={"hover:underline cursor-pointer"}>Rólunk</Label></Link></li>
                         <li><Link href={"/gyik"}><Label classname={"hover:underline cursor-pointer"}>Gyik</Label></Link></li>
-                        <li><Link href={"/erme"}><Label classname={"hover:underline cursor-pointer"}>Az érme</Label></Link></li>
+                        <li><Link href={"/bejelentkezes"}><Label classname={"hover:underline cursor-pointer"}>Bejelentkezés</Label></Link></li>
                     </ul>
                 </div>
                 <div className="flex flex-col gap-8">

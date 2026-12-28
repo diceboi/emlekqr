@@ -895,10 +895,10 @@ export default function Hasznalata() {
         </div>
 
         <Link
-          href="/erme"
+          href="/bejelentkezes"
           className="flex items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-6 mx-1 rounded-full bg-[--blue] hover:bg-[--blue-hover] transition-all text-white w-fit self-center"
         >
-          Rengeteg emlékem van!
+          Bejelentkezés
         </Link>
       </div>
     </section>

@@ -231,29 +231,18 @@ export default function EmlekermeInner({ session, userdata, classname }) {
             <div className="">
                     <Label>*Az örök érvényű azt jelenti, hogy a weboldal fennállásáig érvényes.</Label>
             </div>
-            <div className="flex flex-row items-center justify-center gap-4">
-                {session && (!userdata?.data.User.secret || userdata?.data.User.secret === "") && (
-                    <button
-                    onClick={handleCheckout}
-                    className="flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-6 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:scale-105 transition-all text-white w-fit"
-                    disabled={loading}
-                    >
-                    <PiShoppingCart className="w-6 h-6" />
-                    {loading ? "Átirányítás a pénztárba..." : "Tovább a pénztárba"}
-                    </button>
-                )}
-                {!session && (
-                    <button onClick={() => {setForm('register'), togglePopup("Login")}} className="flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-6 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:scale-105 transition-all text-white w-fit">
-                        <PiShoppingCart className="w-6 h-6" />
-                        Tovább a pénztárba
-                    </button>
-                )}
-                {session && userdata?.data.User.secret && userdata?.data.User.secret !== "" && (
-                    <button className="flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-6 rounded-full bg-[--rose] hover:bg-[--rose-hover] hover:scale-105 transition-all text-white w-full cursor-not-allowed">
-                        Aktiváld az emlékoldalt
-                    </button>
-                )} 
-                
+            <div className="flex flex-col items-center justify-center gap-4">
+                <div className="text-[--rose] p-4 border border-[--rose] rounded-2xl bg-[--cream] text-center w-full">
+                    <Label classname={"font-semibold"}>
+                        Új érme rendelés és regisztráció jelenleg szünetel. Meglévő felhasználóink továbbra is be tudnak jelentkezni és kezelhetik az emlékoldalaikat.
+                    </Label>
+                </div>
+                <Link
+                    href={session ? "/profil" : "/bejelentkezes"}
+                    className="flex flex-nowrap items-center justify-center gap-2 py-2 px-6 rounded-full bg-[--blue] hover:bg-[--blue-hover] transition-all text-white w-fit"
+                >
+                    {session ? "Tovább a profilomhoz" : "Bejelentkezés meglévő fiókkal"}
+                </Link>
             </div>
             {session && userdata?.data.User.secret && userdata?.data.User.secret !== "" && (
                 <div className="text-[--error] p-4 border border-[--error] rounded-lg bg-red-500 bg-opacity-10">

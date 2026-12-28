@@ -69,8 +69,8 @@ export default function UserMenu() {
           </ul>
         ) : (
           <ul className="flex flex-col gap-2 px-4 menuitem">
-            <Link href="/bejelentkezes">
-              <li className="text-nowrap hover:bg-[--cream] py-1 px-2 rounded-full">Bejelentkezés / Regisztráció</li>
+            <Link href="/bejelentkezes" onClick={handleOpenClose}>
+              <li className="text-nowrap hover:bg-[--cream] py-1 px-2 rounded-full">Bejelentkezés</li>
             </Link>
           </ul>
         )}

@@ -84,17 +84,6 @@ export default function EmlekadatlapTile({ data }) {
               <Label><b>1. lépés:</b> Vásárolj egy érmét!</Label>
               <Label><b>2. lépés:</b> A telefonod kamerájával olvasd be a QR kódot. (Ha régebbi telefonod van, akkor tölts le egy QR kód olvasó alkalmazást.)</Label>
               <Label><b>3. lépés:</b> Miután megnyitottad a QR kódon található oldalt, írd be a 6 számjegyű kódot amit email-ben kaptál vásárlás után. Ha az ellenőrzés sikeres, válaszd ki melyik ingyenes emlékoldaladat szeretnéd összekötni az érmével, vagy kezdj el szerkeszteni egy teljesen új emlékoldalt.</Label>
-              <div className="flex lg:flex-row flex-col gap-4 self-center">
-              <Link 
-                  href="/erme" 
-                  className="flex flex-nowrap items-center justify-center gap-4 px-4 py-2 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white">
-                      <Image src='/emlekqr-plus-white.svg' width={25} height={25} title="EmlékQR Plus (az emlékoldalhoz érme is tartozik)" className="" alt="EmlékQR Plusz" />
-                      <span >
-                        Érme rendelés
-                      </span>
-              </Link>
-              </div>
-              
             </div>
           </div>
       </Modal>

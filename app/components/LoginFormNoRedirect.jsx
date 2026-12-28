@@ -95,15 +95,6 @@ const LoginFormNoRedirect = ({ setAuthenticated, from, bgcolor, shadow, email, p
           <div className="self-center">
             <Label>Elfelejtetted a jelszót? <Link href={"/elfelejtett-jelszo"} className="text-[--blue] underline">Kattints ide</Link></Label>
           </div>
-          <div className="text-center text-gray-500">vagy</div>
-
-            <button
-                className="text-[--blue] text-center w-fit border border-[--blue] rounded-full py-1 px-4 lg:py-2 lg:px-6 hover:bg-[--blue] hover:text-white transition-all"
-                onClick={() => setForm('register')}
-            >
-                Regisztráció  
-            </button>
-          
         </div>
     )
   );

@@ -100,12 +100,12 @@ export default async function PartnerProgramPage() {
           </div>
         </div>
 
-        <div className="container m-auto flex flex-col items-center justify-center lg:gap-16 gap-8 w-full lg:py-16 py-8 px-4 bg-[--blue] rounded-3xl mb-20">
-          <div className="flex flex-col justify-center gap-8 w-full">
-            <H2 classname={"text-white text-center"}>Jelentkezz partnernek!</H2>
-          </div>
-          <div className="flex flex-col gap-8 lg:w-1/2 w-full">
-            <PartnerRegisterEmailForm />
+        <div className="container m-auto flex flex-col items-center justify-center lg:gap-8 gap-6 w-full lg:py-16 py-8 px-4 bg-[--blue] rounded-3xl mb-20">
+          <div className="flex flex-col justify-center gap-4 w-full">
+            <H2 classname={"text-white text-center"}>A partner jelentkezés jelenleg szünetel</H2>
+            <Paragraph classname={"text-white text-center"}>
+              Új partnerek csatlakozása jelenleg nem lehetséges. Meglévő partnereink a fiókjukba bejelentkezve továbbra is elérik az adataikat.
+            </Paragraph>
           </div>
         </div>
         

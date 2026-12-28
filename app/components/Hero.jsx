@@ -71,18 +71,10 @@ export default function Hero() {
               className="relative flex lg:flex-row flex-col min-w-fit gap-2"
             >
               <Link
-                href="/erme"
-                className="flex flex-nowrap items-center justify-center gap-3 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit"
+                href="/bejelentkezes"
+                className="flex flex-nowrap items-center justify-center gap-3 py-2 px-6 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit"
               >
-                <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={50} height={50} className="w-6 h-auto" />
-                <Label classname={"cursor-pointer"}>Érme rendelés</Label>
-              </Link>
-              <Link
-                href="/ingyenes-emlekoldal-keszites"
-                className="flex flex-nowrap items-center justify-center gap-2 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-[--cream-10] hover:bg-[--blue] transition-all text-white h-fit"
-              >
-                <TbBrowserPlus className="w-6 h-6" />
-                <Label classname={"cursor-pointer"}>Emlékoldal készítés</Label>
+                <Label classname={"cursor-pointer"}>Bejelentkezés meglévő fiókba</Label>
               </Link>
             </div>
           </div>

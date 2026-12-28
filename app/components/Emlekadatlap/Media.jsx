@@ -291,14 +291,6 @@ export default function Media({ data, free }) {
             {free && images.length >= 2 ? (
                 <div className="flex col-span-2 flex-col items-center justify-center gap-4 border border-dashed border-[--rose] text-[--rose] w-full h-48 rounded-2xl text-center p-4">
                   <p className="font-bold text-[--rose] text-sm">Az ingyenes verzióban maximum 2db kép tölthetők fel a médiába.</p>
-                  <p className="font-regular text-black text-sm">Vásárolj emlékérmét a korlátlan számú kép hozzáadásához.</p>
-                  <Link
-                    href="/erme"
-                    className="flex flex-nowrap items-center justify-center gap-4 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit self-center"
-                  >
-                    <Image src="/emlekqr-plus-white.svg" alt="EmlékQR Plusz" title="Válts EmlékQR Plusz-ra" width={50} height={50} className="w-6 h-auto" />
-                    <Label classname={"cursor-pointer"}>Érme rendelés</Label>
-                  </Link>
                 </div>
               ) : (
             <button
@@ -357,23 +349,6 @@ export default function Media({ data, free }) {
                   <p className="font-bold text-[--rose] text-sm">
                     Az ingyenes verzióban csak képek tölthetők fel a médiába.
                   </p>
-                  <p className="font-regular text-black text-sm">
-                    Vásárolj emlékérmét a korlátlan számú kép és videó feltöltéséhez.
-                  </p>
-                  <Link
-                    href="/erme"
-                    className="flex flex-nowrap items-center justify-center gap-4 py-1 px-4 lg:py-2 lg:px-4 rounded-full bg-gradient-to-br from-[--rose] to-[--blue] hover:bg-gradient-to-r hover:from-[--rose] hover:to-[--blue] transition-all text-white h-fit self-center"
-                  >
-                    <Image
-                      src="/emlekqr-plus-white.svg"
-                      alt="EmlékQR Plusz"
-                      title="Válts EmlékQR Plusz-ra"
-                      width={50}
-                      height={50}
-                      className="w-6 h-auto"
-                    />
-                    <Label classname={"cursor-pointer"}>Érme rendelés</Label>
-                  </Link>
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center gap-2 border border-neutral-300 w-full h-[300px] rounded-2xl hover:shadow-xl hover:border-white transition-all p-4 duration-200">

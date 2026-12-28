@@ -32,13 +32,11 @@ export default async function sitemap() {
     { url: 'https://www.emlek-qr.hu/bejelentkezes' },
     { url: 'https://www.emlek-qr.hu/elfelejtett-jelszo' },
     { url: 'https://www.emlek-qr.hu/elhunyt-jogainak-vedelme' },
-    { url: 'https://www.emlek-qr.hu/erme' },
     { url: 'https://www.emlek-qr.hu/gyik' },
     { url: 'https://www.emlek-qr.hu/hasznalata' },
     { url: 'https://www.emlek-qr.hu/kapcsolat' },
     { url: 'https://www.emlek-qr.hu/nyeremenyjatek-szabalyzat' },
     { url: 'https://www.emlek-qr.hu/profil' },
-    { url: 'https://www.emlek-qr.hu/regisztracio' },
     { url: 'https://www.emlek-qr.hu/rolunk' },
     { url: 'https://www.emlek-qr.hu/vasarlasi-feltetelek' },
   ];
